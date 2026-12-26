@@ -26,6 +26,10 @@ test('an instant reads as the faked wall clock', () => {
   expect(new I.DateTimeFormat([]).resolvedOptions().locale).toBe('ja-JP');
   const inherited = Object.create({ month: 'long' }) as Intl.DateTimeFormatOptions;
   expect(date.toLocaleDateString('en', inherited)).toBe('January');
+  // The browser ignores options that are not an object.
+  expect(date.toLocaleDateString('en', 'long' as unknown as Intl.DateTimeFormatOptions)).toBe('1/15/2026');
+  expect(new D('2026-01-15t21:30').getTime()).toBe(instant);
+  expect(new D(1880, 0, 1).getTimezoneOffset()).toBe(-558);
   expect(new I.DateTimeFormat('en', { timeZone: 'UTC' }).resolvedOptions()).toMatchObject({ timeZone: 'UTC', locale: 'en' });
 });
 

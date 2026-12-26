@@ -3,11 +3,11 @@
 
 // A date alone, in the ISO format, is in UTC.
 const UTC_DATE = /^(\d{4}|[+-]\d{6})(-\d\d){0,2}$/;
-const ISO_TIME = /^(\d{4}|[+-]\d{6})(-\d\d){0,2}T/;
+const ISO_TIME = /^(\d{4}|[+-]\d{6})(-\d\d){0,2}T/i;
 const HAS_ZONE = /\d(:\d\d){1,2}(\.\d+)?\s*([ap]m)?\s*(Z|[+-]\d{1,2}(:?\d\d)?)|\sZ$|\b(GMT|UTC|UT|[ECMP][SD]T)\b/i;
 const DAY = 86_400_000;
 const QUARTER = 900_000;
-/** Since then, every zone changes its offset on a quarter of an hour. */
+/** Since then, every zone changes its offset on a quarter of an hour (but Hebron, one night of 2011). */
 const REGULAR_SINCE = Date.UTC(1980, 0);
 const SETTERS = ['FullYear', 'Month', 'Date', 'Hours', 'Minutes', 'Seconds', 'Milliseconds'] as const;
 
@@ -78,7 +78,7 @@ export function installClock(target: typeof globalThis, timeZone: string, locale
   });
   replace(proto, 'getTimezoneOffset', function (this: Date) {
     const time = real.getTime.call(this);
-    return Number.isNaN(time) ? NaN : -Math.round(offset(time) / 60_000);
+    return Number.isNaN(time) ? NaN : 0 - Math.trunc(offset(time) / 60_000);
   });
   for (const unit of SETTERS) {
     // Each setter takes its own list of numbers; one signature covers them all.
@@ -101,7 +101,7 @@ export function installClock(target: typeof globalThis, timeZone: string, locale
   };
   const timeText = (date: Date): string => {
     const time = real.getTime.call(date);
-    const minutes = Math.round(offset(time) / 60_000);
+    const minutes = Math.trunc(offset(time) / 60_000);
     const pad = (value: number) => String(value).padStart(2, '0');
     const zone = `${minutes < 0 ? '-' : '+'}${pad(Math.floor(Math.abs(minutes) / 60))}${pad(Math.abs(minutes) % 60)}`;
     const name = longName.formatToParts(time).find((part) => part.type === 'timeZoneName')?.value ?? timeZone;
@@ -119,7 +119,7 @@ export function installClock(target: typeof globalThis, timeZone: string, locale
   const withZone = (options?: Intl.DateTimeFormatOptions | null): Intl.DateTimeFormatOptions | null => {
     if (options === null || options?.timeZone !== undefined) return options; // null: the browser throws, as it should
     // On top of the page's object, so what it inherits still counts.
-    return Object.create(options ?? null, { timeZone: { value: timeZone, enumerable: true } }) as Intl.DateTimeFormatOptions;
+    return Object.create(options === undefined ? null : (Object(options) as object), { timeZone: { value: timeZone, enumerable: true } }) as Intl.DateTimeFormatOptions;
   };
   /** The faked language, unless the page asks for one: an empty list counts as none. */
   const withLocale = <L>(locales: L): L | string => (locales === undefined || (Array.isArray(locales) && locales.length === 0) ? locale : locales);
