@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <img src="/icon/48.png" alt="" width="24" height="24" />
+      <span data-t="extName"></span>
+    </header>
+    <main>
+      <section class="card">
+        <h1 id="site"></h1>
+        <p id="status" role="status"></p>
+        <label for="country" data-t="label"></label>
+        <input id="country" type="text" role="combobox" aria-controls="countries" aria-expanded="false" aria-autocomplete="list" autocomplete="off" spellcheck="false" />
+        <ul id="countries" role="listbox" hidden></ul>
+        <p id="empty" data-t="noResults" hidden></p>
+      </section>
+      <ul id="others"></ul>
+      <p class="note" data-t="ipNote"></p>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
