@@ -1,0 +1,13 @@
+{
+  "extName": { "message": "Fake Location" },
+  "extDescription": { "message": "Haz que una página crea que estás en otro país: posición, idioma y zona horaria." },
+  "label": { "message": "Esta página cree que estoy en" },
+  "noResults": { "message": "Ningún país coincide." },
+  "real": { "message": "Mi ubicación real" },
+  "faking": { "message": "Fingiendo $1 en esta página." },
+  "notFaking": { "message": "Esta página ve tus datos reales." },
+  "noSite": { "message": "Abre una página web para usarla." },
+  "failed": { "message": "Chrome rechazó el cambio." },
+  "remove": { "message": "Quitar" },
+  "ipNote": { "message": "Tu IP no cambia: una página que la revise sigue viendo tu país real." }
+}

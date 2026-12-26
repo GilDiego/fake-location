@@ -1,0 +1,13 @@
+{
+  "extName": { "message": "Fake Location" },
+  "extDescription": { "message": "Make a site believe you are in another country: position, language and time zone." },
+  "label": { "message": "This site thinks I am in" },
+  "noResults": { "message": "No country matches." },
+  "real": { "message": "My real location" },
+  "faking": { "message": "Faking $1 on this site." },
+  "notFaking": { "message": "This site sees your real data." },
+  "noSite": { "message": "Open a web page to use this." },
+  "failed": { "message": "Chrome refused the change." },
+  "remove": { "message": "Remove" },
+  "ipNote": { "message": "Your IP does not change: a site that checks it still sees your real country." }
+}

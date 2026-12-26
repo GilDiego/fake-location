@@ -1,0 +1,28 @@
+{
+  "name": "fake-location",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "typecheck": "wxt prepare && tsc --noEmit",
+    "lint": "wxt prepare && eslint . --max-warnings 0",
+    "test": "vitest run",
+    "e2e": "wxt build && node e2e/run.mjs",
+    "check": "npm run typecheck && npm run lint && npm test && npm run e2e"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "@typescript/native": "npm:typescript@^7.1.2",
+    "country-flag-icons": "^1.6.20",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "puppeteer": "^26.3.0",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2",
+    "wxt": "^0.21.5"
+  }
+}
