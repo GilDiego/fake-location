@@ -8,7 +8,7 @@ Accepted
 
 ## Context
 
-A site learns the country from the IP address and from what the browser reports. An extension cannot change the IP: that needs the traffic to leave from a server in that country (Tor or a proxy).
+A site learns the country from the IP address and from what the browser reports. Changing the IP needs the traffic to leave from a server in that country (Tor or a proxy); an extension alone cannot do it.
 
 ## Decision
 

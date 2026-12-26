@@ -14,19 +14,19 @@ export function installPlace(target: typeof globalThis, { latitude, longitude, l
       coords: { latitude, longitude, accuracy: 50, altitude: null, altitudeAccuracy: null, heading: null, speed: null },
       timestamp: Date.now(),
     });
-    let watches = 0;
     const answer = (success: PositionCallback) => {
       // The page only reads these fields, so a plain object stands for a GeolocationPosition.
-      target.setTimeout(() => success(position() as unknown as GeolocationPosition), 20);
+      return target.setTimeout(() => success(position() as unknown as GeolocationPosition), 20);
     };
     Object.assign(Geolocation.prototype, {
-      getCurrentPosition: answer,
-      watchPosition(success: PositionCallback) {
+      getCurrentPosition(success: PositionCallback) {
         answer(success);
-        watches += 1;
-        return watches;
       },
-      clearWatch() {},
+      // The position never moves, so a watch is one answer; its timer is its number.
+      watchPosition: answer,
+      clearWatch(watch: number) {
+        target.clearTimeout(watch);
+      },
     });
   }
 
