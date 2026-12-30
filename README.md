@@ -40,3 +40,9 @@ Needs Node.js.
 ## Credits
 
 Flags: [country-flag-icons](https://gitlab.com/catamphetamine/country-flag-icons), MIT.
+
+## Documentation
+
+- [docs/PRD.md](docs/PRD.md): features, supported platforms and scope.
+- [docs/plan.md](docs/plan.md): implemented changes and known limitations.
+- [docs/adr/](docs/adr/README.md): architecture decision records.
