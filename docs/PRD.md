@@ -73,7 +73,7 @@ As the user, I want the site to read a position in the selected country, so that
 
 Acceptance criteria:
 
-- The page reads the position of the capital with an accuracy of 50 meters.
+- On HTTPS pages and other secure contexts, the page reads the position of the capital with an accuracy of 50 meters.
 - The page reads that it has permission for the position. Chrome does not ask the user, because no real position is
   read.
 

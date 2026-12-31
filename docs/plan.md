@@ -22,6 +22,7 @@ No change is planned.
   real country.
 - **Web workers.** A script that runs in a worker reads the real data.
 - **Frames of other domains.** A frame from a domain without a rule reads the real data.
+- **Text comparison.** `localeCompare` without a language uses the real language of the browser.
 - **Detection.** The page can compare several sources or inspect the replaced functions, and find the change.
 
 ### Country data
@@ -36,9 +37,9 @@ No change is planned.
 - **Requests to other domains.** The requests that a page of the site makes to other domains also have the new language.
 - **Slower dates.** Each operation with a date makes more calculations.
 - **Extreme dates.** The dates within one day of the limits of JavaScript, in the years -271821 and 275760, do not work.
-- **Change that Chrome rejects.** The extension removes the previous rules from Chrome before it registers the new ones.
-  If Chrome rejects the registration, the pages of all the sites read the real data until the next correct selection,
-  although the popup still lists the previous rules.
+- **Change that Chrome rejects.** The extension removes the registered scripts before it registers the new ones. If Chrome
+  rejects the registration, the scripts of the pages of all the sites read the real data until a later registration
+  succeeds. The previous `Accept-Language` rules stay active, and the popup still lists the previous rules.
 - **Incognito windows.** The user must allow the extension in the settings of Chrome.
 
 ### Distribution

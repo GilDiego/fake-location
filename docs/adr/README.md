@@ -2,7 +2,7 @@
 
 One file per decision, numbered in order; numbers are never reused. Format: Michael Nygard,
 [Documenting Architecture Decisions](https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions)
-(2011), plus *Alternatives considered*. Read the matching ADR before changing what it covers.
+(2011). Read the matching ADR before changing what it covers.
 
 A decision that changes is never edited away: write a new ADR and mark the old one
 `Superseded by NNNN`.
