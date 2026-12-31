@@ -37,9 +37,8 @@ No change is planned.
 - **Requests to other domains.** The requests that a page of the site makes to other domains also have the new language.
 - **Slower dates.** Each operation with a date makes more calculations.
 - **Extreme dates.** The dates within one day of the limits of JavaScript, in the years -271821 and 275760, do not work.
-- **Change that Chrome rejects.** The extension removes the registered scripts before it registers the new ones. If Chrome
-  rejects the registration, the scripts of the pages of all the sites read the real data until a later registration
-  succeeds. The previous `Accept-Language` rules stay active, and the popup still lists the previous rules.
+- **Failure during recovery.** Script, header and storage changes use separate Chrome APIs. If a change fails and
+  Chrome also rejects a restoration request, the active rules can differ from the saved ones.
 - **Incognito windows.** The user must allow the extension in the settings of Chrome.
 
 ### Distribution
