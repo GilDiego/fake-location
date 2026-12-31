@@ -13,19 +13,25 @@ export async function apply(rules: Rules, previous?: Rules): Promise<void> {
   const existing = new Set(old.map(({ id }) => id));
   const wanted = new Set(desired.map(({ id }) => id));
   const additions = desired.filter(({ id }) => !existing.has(id));
-  const updates = desired.filter(({ id }) => existing.has(id));
-  const obsolete = old.filter(({ id }) => !wanted.has(id)).map(({ id }) => id);
+  // Stage new scripts disabled. Hand off coverage between parent and child in one update batch.
+  const staged = additions.map((script) => ({ ...script, excludeMatches: script.matches }));
+  const obsolete = old.filter(({ id }) => !wanted.has(id));
+  const covered = obsolete.filter(({ id }) => desired.some((item) => id.endsWith('.' + item.id.slice('site-'.length))));
+  const updates = [
+    ...desired.map((item) => ({ excludeMatches: [], ...item })),
+    ...covered.map((item) => ({ ...item, excludeMatches: item.matches })),
+  ];
 
   // An omitted property in updateContentScripts retains its old value.
   const undo: (() => Promise<void>)[] = [];
   try {
     if (additions.length) {
-      await scripting.registerContentScripts(additions);
+      await scripting.registerContentScripts(staged);
       undo.push(() => scripting.unregisterContentScripts({ ids: additions.map(({ id }) => id) }));
     }
     if (updates.length) {
-      await scripting.updateContentScripts(updates.map((item) => ({ excludeMatches: [], ...item })));
-      const restore = old.filter(({ id }) => wanted.has(id)).map((item) => ({ excludeMatches: [], ...item }));
+      await scripting.updateContentScripts(updates);
+      const restore = [...old.map((item) => ({ excludeMatches: [], ...item })), ...staged];
       undo.push(() => scripting.updateContentScripts(restore));
     }
     await network.updateDynamicRules({ removeRuleIds: headers.map(({ id }) => id), addRules: nextHeaders });
@@ -35,7 +41,7 @@ export async function apply(rules: Rules, previous?: Rules): Promise<void> {
       undo.push(() => browser.storage.local.set({ rules: previous }));
     }
     // Only remove obsolete scripts after all replacements are active.
-    if (obsolete.length) await scripting.unregisterContentScripts({ ids: obsolete });
+    if (obsolete.length) await scripting.unregisterContentScripts({ ids: obsolete.map(({ id }) => id) });
   } catch (error) {
     for (const restore of undo.reverse()) await restore().catch((failure: unknown) => console.error(failure));
     throw error;
