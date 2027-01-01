@@ -50,9 +50,11 @@ Acceptance criteria:
 - The user types a name or a code, or selects a country from the list. The search accepts English and the language of
   Chrome, with or without accents.
 - After the selection, the page reloads with the new data.
-- If Chrome rejects the change, the popup shows an error.
+- If Chrome rejects a registration, the previous scripts stay active and the popup shows an error.
+  The extension updates existing scripts in place and removes obsolete ones last.
 
-Implementation: `src/entrypoints/popup/main.ts`, `src/entrypoints/popup/combobox.ts` and `src/lib/search.ts`.
+Implementation: `src/entrypoints/popup/main.ts`, `src/entrypoints/popup/combobox.ts`, `src/lib/search.ts` and
+`src/lib/apply.ts`.
 
 ### US-002 · Rules by site
 

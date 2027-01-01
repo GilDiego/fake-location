@@ -1,24 +1,5 @@
-import { parseSetRule, type SetRule } from '../lib/messages.ts';
-import { headerRulesFor, parseRules, scriptsFor, type Rules } from '../lib/rules.ts';
-
-const load = async (): Promise<Rules> => parseRules((await browser.storage.local.get('rules')).rules);
-
-/** Makes what Chrome has registered match the saved rules. */
-async function apply(rules: Rules): Promise<void> {
-  await browser.scripting.unregisterContentScripts();
-  const scripts = scriptsFor(rules);
-  if (scripts.length > 0) await browser.scripting.registerContentScripts(scripts);
-  const old = await browser.declarativeNetRequest.getDynamicRules();
-  await browser.declarativeNetRequest.updateDynamicRules({ removeRuleIds: old.map((rule) => rule.id), addRules: headerRulesFor(rules) });
-}
-
-async function set({ site, code }: SetRule): Promise<void> {
-  const rules = await load();
-  if (code) rules[site] = code;
-  else delete rules[site];
-  await apply(rules);
-  await browser.storage.local.set({ rules });
-}
+import { apply, load, set } from '../lib/apply.ts';
+import { parseSetRule } from '../lib/messages.ts';
 
 export default defineBackground(() => {
   // One change at a time: two at once would register the same script twice.
